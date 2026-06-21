@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow-left"></div>
+    <div class="page-glow page-glow-right"></div>
+
+    <main class="layout">
+      <section class="hero auth-visible" id="heroSection">
+        <div class="hero-copy">
+          <span class="eyebrow">Smart Study Planner</span>
+          <h1>Plan smarter, log progress, and keep every old timetable in one place.</h1>
+          <p>
+            A full student workspace with secure login, personalized timetable generation, subject
+            tracking, deadline reminders, and saved plan history.
+          </p>
+
+          <div class="hero-highlights">
+            <article class="glass-chip">
+              <span class="chip-kicker">Auto Plan</span>
+              <strong>Deadline-aware schedules</strong>
+            </article>
+            <article class="glass-chip">
+              <span class="chip-kicker">Study Log</span>
+              <strong>Track daily learning streaks</strong>
+            </article>
+            <article class="glass-chip">
+              <span class="chip-kicker">History</span>
+              <strong>Review older timetables anytime</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="tab-button active" data-auth-tab="login" type="button">Login</button>
+            <button class="tab-button" data-auth-tab="register" type="button">Register</button>
+          </div>
+
+          <form id="loginForm" class="auth-form active">
+            <h2>Welcome back</h2>
+            <p>Sign in to open your study dashboard.</p>
+
+            <label>
+              <span>Username</span>
+              <input id="loginUsername" name="username" type="text" placeholder="student_username" required />
+            </label>
+
+            <label>
+              <span>Password</span>
+              <input id="loginPassword" name="password" type="password" placeholder="Enter your password" required />
+            </label>
+
+            <button class="primary-button" type="submit">Login</button>
+          </form>
+
+          <form id="registerForm" class="auth-form">
+            <h2>Create account</h2>
+            <p>Set up your personal planner workspace.</p>
+
+            <label>
+              <span>Full name</span>
+              <input id="registerName" name="fullName" type="text" placeholder="Anudeesh Kumar" required />
+            </label>
+
+            <label>
+              <span>Username</span>
+              <input id="registerUsername" name="username" type="text" placeholder="choose a username" required />
+            </label>
+
+            <label>
+              <span>Password</span>
+              <input id="registerPassword" name="password" type="password" placeholder="Minimum 6 characters" required />
+            </label>
+
+            <button class="primary-button" type="submit">Create Account</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="dashboard hidden" id="dashboardSection">
+        <header class="dashboard-header">
+          <div>
+            <span class="eyebrow">Student Workspace</span>
+            <h2 id="welcomeTitle">Smart Study Planner</h2>
+            <p id="welcomeText">Stay focused with personalized plans and progress tracking.</p>
+          </div>
+          <div class="header-actions">
+            <label class="header-date-field">
+              <span>Plan Start Date</span>
+              <input id="planStartDate" type="date" />
+            </label>
+            <button class="secondary-button" id="generatePlanButton" type="button">Generate New Timetable</button>
+            <button class="ghost-button" id="logoutButton" type="button">Logout</button>
+          </div>
+        </header>
+
+        <section class="stats-grid" id="statsGrid">
+          <article class="stat-card">
+            <span>Total Subjects</span>
+            <strong id="totalSubjectsValue">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Completed Subjects</span>
+            <strong id="completedSubjectsValue">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Saved Plans</span>
+            <strong id="savedPlansValue">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Completed Sessions</span>
+            <strong id="completedSessionsValue">0</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">Subject Manager</span>
+                <h3>Add or update subjects</h3>
+              </div>
+            </div>
+
+            <form id="subjectForm" class="subject-form">
+              <input id="subjectId" type="hidden" />
+              <input id="subjectStatus" type="hidden" value="pending" />
+
+              <label>
+                <span>Subject name</span>
+                <input id="subjectName" type="text" placeholder="Database Systems" required />
+              </label>
+
+              <div class="inline-fields">
+                <label>
+                  <span>Weekly hours</span>
+                  <input id="weeklyHours" type="number" min="1" max="40" value="4" required />
+                </label>
+
+                <label>
+                  <span>Deadline</span>
+                  <input id="deadline" type="date" required />
+                </label>
+              </div>
+
+              <div class="inline-fields">
+                <label>
+                  <span>Priority</span>
+                  <select id="priority">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Preferred time</span>
+                  <select id="preferredTime">
+                    <option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option>
+                    <option value="Evening" selected>Evening</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Difficulty</span>
+                  <select id="difficulty">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                </label>
+              </div>
+
+              <label>
+                <span>Notes</span>
+                <textarea id="subjectNotes" rows="3" placeholder="Focus chapters, weak areas, or exam tips"></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button class="primary-button" type="submit">Save Subject</button>
+                <button class="secondary-button" id="cancelEditButton" type="button">Cancel Edit</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">Deadline Radar</span>
+                <h3>Upcoming reminders</h3>
+              </div>
+            </div>
+
+            <div class="list-stack" id="remindersList">
+              <p class="empty-state">No upcoming deadlines yet.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel panel-wide">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">Generated Timetable</span>
+                <h3 id="timetableTitle">Latest study plan</h3>
+              </div>
+            </div>
+
+            <div class="timetable-grid" id="timetableGrid">
+              <p class="empty-state">Generate a plan to see your timetable here.</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">History Vault</span>
+                <h3>Saved timetable history</h3>
+              </div>
+            </div>
+
+            <div class="history-list" id="historyList">
+              <p class="empty-state">Your old timetables will appear here.</p>
+            </div>
+          </article>
+        </section>
+
+        <section>
+          <article class="panel panel-wide">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">Subject Board</span>
+                <h3>Your study list and completion progress</h3>
+              </div>
+            </div>
+
+            <div class="subjects-list" id="subjectsList">
+              <p class="empty-state">Start by adding your first subject.</p>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast hidden" id="toast"></div>
+    <div class="modal-backdrop hidden" id="authModalBackdrop">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <div class="modal-header">
+          <h3 id="authModalTitle">Notice</h3>
+          <button class="modal-close" id="authModalClose" type="button" aria-label="Close popup">
+            x
+          </button>
+        </div>
+        <p class="modal-message" id="authModalMessage"></p>
+        <div class="modal-actions">
+          <button class="primary-button" id="authModalButton" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
